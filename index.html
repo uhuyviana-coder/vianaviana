@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Online Radio FM</title>
+    <style>
+        :root {
+            --primary: #ff4757;
+            --dark: #2f3542;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            background: #3e4451;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 300px;
+        }
+        .logo-radio {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+        h2 { margin: 10px 0; }
+        p { color: #a4b0be; font-size: 14px; }
+        
+        .controls {
+            margin-top: 25px;
+        }
+        button {
+            background-color: var(--primary);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+        button:hover {
+            transform: scale(1.05);
+            background-color: #ff6b81;
+        }
+        .status {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #2ed573;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo-radio">📻</div>
+    <h2>Radio FM Online</h2>
+    <p>Streaming Suara Jernih</p>
+
+    <div class="controls">
+        <button id="playBtn">PUTAR RADIO</button>
+    </div>
+
+    <div id="status" class="status" style="display: none;">Memutar...</div>
+    
+    <audio id="radioPlayer">
+        <source src="https://radiostreaming.id/stream/8000/live" type="audio/mpeg">
+        Browser Anda tidak mendukung pemutar audio.
+    </audio>
+</div>
+
+<script>
+    const player = document.getElementById('radioPlayer');
+    const btn = document.getElementById('playBtn');
+    const status = document.getElementById('status');
+
+    btn.addEventListener('click', function() {
+        if (player.paused) {
+            player.play();
+            btn.innerHTML = "BERHENTI";
+            btn.style.backgroundColor = "#747d8c";
+            status.style.display = "block";
+        } else {
+            player.pause();
+            btn.innerHTML = "PUTAR RADIO";
+            btn.style.backgroundColor = "#ff4757";
+            status.style.display = "none";
+        }
+    });
+</script>
+
+</body>
+</html>
